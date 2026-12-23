@@ -3,7 +3,7 @@ import { assets } from '@/assets/assets'
 import Image from 'next/image'
 import React, { useEffect, useRef, useState } from 'react'
 
-const Navbar = ({ isDarkMode, setIsDarkMode }) => {
+const Navbar = ({ isDarkMode = false, setIsDarkMode }) => {
     const [isScroll, setIsScroll] = useState(false);
     const sideMenuRef = useRef();
 
@@ -59,9 +59,11 @@ const Navbar = ({ isDarkMode, setIsDarkMode }) => {
 
                 <div className='flex items-center gap-4'>
 
-                    <button onClick={() => setIsDarkMode(prev => !prev)}>
-                        <Image src={isDarkMode ? assets.sun_icon : assets.moon_icon} className='w-6 cursor-pointer ' alt='moon icon'></Image>
-                    </button>
+                    {setIsDarkMode && (
+                        <button onClick={() => setIsDarkMode(prev => !prev)}>
+                            <Image src={isDarkMode ? assets.sun_icon : assets.moon_icon} className='w-6 cursor-pointer ' alt='moon icon'></Image>
+                        </button>
+                    )}
 
 
                     <a href="#contact" className='hidden lg:flex items-center gap-3 px-10
