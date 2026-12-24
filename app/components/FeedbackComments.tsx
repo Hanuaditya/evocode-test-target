@@ -275,13 +275,13 @@ export default function FeedbackComments() {
               c.raw_status === "approved_shipped" ||
               c.signal_status === "approved_shipped";
             const isPrReady = c.signal_status === "PR Ready" || c.raw_status === "pr_ready";
+            const isQueued = c.raw_status === "queued" || c.signal_status === "Queued";
             const isBuilding =
               c.signal_status === "AI Building" ||
               c.signal_status === "AI Coding" ||
               c.signal_status === "AI Planning" ||
               c.raw_status === "coding" ||
               c.raw_status === "planning" ||
-              c.raw_status === "queued" ||
               c.raw_status === "verifying";
 
             return (
@@ -328,6 +328,11 @@ export default function FeedbackComments() {
                       <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping" />
                         AI Building
+                      </span>
+                    ) : isQueued ? (
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/25">
+                        <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+                        Queued
                       </span>
                     ) : c.signal_status ? (
                       <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-gray-100 dark:bg-white/5 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-white/10">
